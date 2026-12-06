@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bakery POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">🥐</div>
+      <div><b>Bakery POS</b><small>Billing &amp; Stock</small></div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="pos">🧾 <span>Billing</span></button>
+      <button class="nav-btn" data-view="dashboard">📊 <span>Dashboard</span></button>
+      <button class="nav-btn" data-view="products">📦 <span>Products</span></button>
+      <button class="nav-btn" data-view="expenses">💸 <span>Expenses</span></button>
+      <button class="nav-btn" data-view="reports">📈 <span>Reports</span></button>
+      <a class="nav-btn" href="/">🌐 <span>Website</span></a>
+    </nav>
+    <div class="side-foot">Fresh Snacks • Tea • Coffee • Juice</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="hello" id="greeting">Hello 👋</p>
+        <span class="date" id="clock"></span>
+      </div>
+            <div class="top-actions">
+        <span class="user-chip" id="userChip"></span>
+        <button id="themeBtn" class="theme-btn" title="Switch theme">🌙</button>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </div>
+    </header>
+
+    <!-- BILLING -->
+    <section id="pos" class="view active">
+      <div class="pos-layout">
+        <div class="menu">
+          <h1>Billing</h1>
+          <div class="search-wrap">
+            <span>🔍</span>
+            <input id="search" class="search" placeholder="Search products..." />
+          </div>
+          <div id="categories" class="chips"></div>
+          <div id="productGrid" class="grid"></div>
+        </div>
+
+        <div class="cart">
+          <div class="cart-head">
+            <h2>Current Bill</h2>
+            <span class="tag">🛒 New order</span>
+          </div>
+          <div id="cartItems" class="cart-items"></div>
+
+          <div class="row"><span>Subtotal</span><b id="subtotal">₹0.00</b></div>
+          <div class="row"><span>Discount (₹)</span><input type="number" id="discount" min="0" value="0" /></div>
+          <div class="row"><span>Tax (₹)</span><input type="number" id="tax" min="0" value="0" /></div>
+          <div class="row total"><span>Total</span><b id="total">₹0.00</b></div>
+
+          <div class="pay" id="payMethods">
+            <button class="pay-btn active" data-method="Cash">💵 Cash</button>
+            <button class="pay-btn" data-method="UPI">📱 UPI</button>
+            <button class="pay-btn" data-method="Card">💳 Card</button>
+          </div>
+
+          <button id="checkoutBtn" class="primary">Generate Bill</button>
+          <button id="clearBtn" class="ghost">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view">
+      <h1>Dashboard</h1>
+      <div class="stats">
+        <div class="stat"><div class="ico">💰</div><div><p>Today's Sales</p><h3 id="stSales">₹0</h3></div></div>
+        <div class="stat"><div class="ico">🧾</div><div><p>Today's Bills</p><h3 id="stBills">0</h3></div></div>
+        <div class="stat"><div class="ico">📈</div><div><p>Average Bill</p><h3 id="stAvg">₹0</h3></div></div>
+        <div class="stat warn"><div class="ico">⚠️</div><div><p>Low Stock Items</p><h3 id="stLow">0</h3></div></div>
+                <div class="stat"><div class="ico">💸</div><div><p>Today's Expenses</p><h3 id="stExpenses">₹0</h3></div></div>
+        <div class="stat"><div class="ico">🏆</div><div><p>Today's Profit</p><h3 id="stProfit">₹0</h3></div></div>
+      </div>
+      <div class="panel">
+        <h2>Recent Bills</h2>
+        <table>
+                   <thead><tr><th>Invoice</th><th>Date</th><th>Payment</th><th>Total</th><th>Status</th><th></th></tr></thead>
+          <tbody id="billsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="view">
+      <h1>Products &amp; Stock</h1>
+      <div class="panel">
+        <h2>Add Product</h2>
+        <form id="productForm" class="form-row">
+          <input id="pName" placeholder="Name" required />
+          <input id="pPrice" type="number" min="0" placeholder="Price" required />
+          <input id="pCategory" placeholder="Category" required />
+          <input id="pEmoji" placeholder="Emoji (🍩)" maxlength="4" />
+          <input id="pStock" type="number" min="0" placeholder="Stock" required />
+          <button class="primary" type="submit">Add</button>
+        </form>
+      </div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+          <tbody id="productTable"></tbody>
+        </table>
+      </div>
+     </section>
+
+    <!-- EXPENSES -->
+    <section id="expenses" class="view">
+      <h1>Expenses</h1>
+      <div class="panel">
+        <h2>Add Expense</h2>
+        <form id="expenseForm" class="form-row">
+          <input id="eTitle" placeholder="What was it for?" required />
+          <select id="eCategory">
+            <option>Purchase</option>
+            <option>Rent</option>
+            <option>Electricity</option>
+            <option>Salary</option>
+            <option>Other</option>
+          </select>
+          <input id="eAmount" type="number" min="1" step="0.01" placeholder="Amount (₹)" required />
+          <button class="primary" type="submit">Add</button>
+        </form>
+      </div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th></th></tr></thead>
+          <tbody id="expenseTable"></tbody>
+        </table>
+      </div>
+    </section>
+        <!-- REPORTS -->
+    <section id="reports" class="view">
+      <h1>Sales Reports</h1>
+      <div id="reportRange" class="chips">
+        <button class="chip active" data-days="7">Last 7 days</button>
+        <button class="chip" data-days="30">Last 30 days</button>
+        <button class="chip" data-days="365">Last 12 months</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="ico">💰</div><div><p>Sales</p><h3 id="rSales">₹0</h3></div></div>
+        <div class="stat"><div class="ico">💸</div><div><p>Expenses</p><h3 id="rExpenses">₹0</h3></div></div>
+        <div class="stat"><div class="ico">🏆</div><div><p>Profit</p><h3 id="rProfit">₹0</h3></div></div>
+        <div class="stat"><div class="ico">🧾</div><div><p>Bills</p><h3 id="rBills">0</h3></div></div>
+      </div>
+
+      <div class="panel">
+        <h2>Sales vs Expenses</h2>
+        <div class="legend">
+          <span><i class="dot sales"></i> Sales</span>
+          <span><i class="dot exp"></i> Expenses</span>
+        </div>
+        <div id="chart" class="chart"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h2>Top Selling Products</h2>
+          <table>
+            <thead><tr><th>Product</th><th>Qty</th><th>Amount</th></tr></thead>
+            <tbody id="topTable"></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2>Payment Methods</h2>
+          <table>
+            <thead><tr><th>Method</th><th>Amount</th></tr></thead>
+            <tbody id="payTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RECEIPT POPUP -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div id="receipt"></div>
+      <div class="modal-actions">
+        <button id="printBtn" class="primary">🖨️ Print</button>
+        <button id="closeBtn" class="ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
